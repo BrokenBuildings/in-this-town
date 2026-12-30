@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>film</title>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import {run} from "/web/engine.js";
+run().catch(e=>fetch("/failed",{method:"POST",body:String(e&&e.stack||e)}));
+addEventListener("error",e=>fetch("/failed",{method:"POST",body:String(e.message)}));
+</script>
